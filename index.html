@@ -1,201 +1,300 @@
-<！doctype超文本标记语言>！doctype超文本标记语言>
-<超文本标记语言 朗="zh-CN">html 朗="zh-CN">"zh-CN">html 朗="zh-CN">
-<头>头>
-<其他字符集="UTF-8">元字符集="UTF-8">元字符集="UTF-8">
-<其他 姓名="视口"内容="width=设备宽度，初始比例=1.0，最大比例=1.0，用户可缩放=no">元名称="视口"内容="宽度=设备宽度，初始比例=1.0，最大比例=1.0，用户可缩放=否">
-<标题>发光花束</标题>标题>发光花束</标题>
-<风格>风格>
-*{边距：0；填充：0；框大小：border-box；}{边缘:0;填充:0;箱体尺寸:边框框;}
-HTML，正文{超文本标记语言,身体{
-宽度：100%；高度：100%；溢出：隐藏；背景：#02030a；宽容度：100%；高度：100%;溢出:隐藏的;背景:#02030a;
--webkit-用户-选择：无；用户-选择：无；-webkit-用户-选择：无；使用者选择：无；
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Particle Flower Bouquet</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #02040a;
   }
--选择：无；-{框架{
-位置：绝对；内插：0；position:绝对的;插图:0;
-n
-溢出：隐藏；溢出:隐藏的;
+  canvas {
+    display: block;
+    width: 100vw;
+    height: 100vh;
   }
-#照片{照片{
-宽度：最小值(100VW，calc(100VH*0.6667))；宽度:最小值(100没有, calc(100VH * 0.6667));(100VW，calc(100VH*0.6667))；宽度:最小值(100没有, calc(100VH * 0.6667));(100VW，calc(100VH*0.6667))；宽度:最小值(100没有, calc(100VH * 0.6667));(100VW，calc(100VH*0.6667))；宽度:最小值(100没有, calc(100VH * 0.6667));
-时间:100%；高度：100%;100%；高度：100%;
-对象匹配：盖；对象拟合:覆盖;
-显示：块；显示:屏蔽;
-不透明度：0；不透明度：0;0；不透明度：0;
-变换：比例(1.06)；变换：比例(1.06)；
-现在,我们可以把它转换成一个新的世界.动画:没有1.8s立方体的-贝塞尔(.2,.7,.3,1) 向前,
-呼吸9s轻松进出1.8s无限；呼吸9s轻松进出1.8s无限；
-将-改变：变换，不透明度；将-改变:改变,不透明度;
-  }
-@关键帧没有{ 到{ 不透明度:1; 改变:规模{ 1.0) }; } } 没有一个字符串.@关键帧没有{ 到{ 不透明度:1; 改变:规模(1.0); } }
-@关键帧刷新{@关键帧刷新{
-0%，100%{改变:规模(1.0)translateY(0)；}0%,100%{ 改变:规模(1.0)translateY(0); }%，100%{改变:规模(1.0)translateY(0)；}0%,100%{ 改变:规模(1.0)translateY(0); }
-50%{改变:规模(1.035)translateY(-6px)；}50%{改变:规模(1.035)translateY(-6px)；}
-  }
-画布{位置：绝对；插入：0；显示：块；宽度：100%；高度：100%；}帆布{ 位置:绝对的; 插图:0; 显示:屏蔽; 宽度:100%; 高度:100%; }
-#葡萄树{葡萄树{
-位置：绝对；插入：0；指针事件：无；position:绝对的;插图:0;指针事件:无;
-背景：径向梯度(圆形50%46%，RGBA(0，0，0)30%，RGBA(0，0，0，.35)72%，RGBA(0，0，0，.72)100%)；背景：形曲线(circle在50%46%，RGBA(0，0，0，0)30%，RGBA(0，0，0，.35)72%，RGBA(0，0，0，.72)100%)；
-  }
-</风格>风格>
-</头>头>
-<身体>身体>
-<其他 标：铁="框架">其他 标签:="框架">
-<IMG标：铁="照片"src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/PWIDbF6CKovt0Rxn5rVcBIpEn7e"alt="发光花束"><IMG标：铁=IMG标：铁="照片"src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/PWIDbF6CKovt0Rxn5rVcBIpEn7e"alt="发光花束"><IMG标：铁="照片" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/PWIDbF6CKovt0Rxn5rVcBIpEn7e"alt="发光花束">
-</其他>其他>
-<帆布标：铁="c"></帆布><画布标：="c"></帆布></帆布><画布标：="c"></帆布>
-<其他 标：铁="vig"></其他>其他</其他>
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
 
-<脚本脚本剧本>>
-(函数(){功能(){函数(){功能(){
-'使用严格'；;；;
+<script>
+const canvas = document.getElementById('c');
+const ctx = canvas.getContext('2d');
+let W, H, DPR;
 
-varCVS=文档.getElementById('c')；cvs=文档.getElementById('c')； CVS=文档.getElementById('c')； CVS= 文档.getElementById('c');getElementById('c')；cvs=文档.getElementById('c')； CVS=文档.getElementById('c')； CVS= 文档.getElementById('c');
-var CTX=CVS.getContext('2d')；ctx=CVS.getContext('2d')； CTX=CVS.getContext('2d')； CTX = CVS.getContext('2d');
-var W=0，H=0，DPR=1； W = 0, H = 0, DPR = 1; W=0，H=0，DPR=1； W = 0, H = 0, DPR = 1;
-
-函数resize(){resize(){(){resize(){
-DPR=数学最小值(窗户.devicePixelRatio||1，2)；DPR=数学最小值(窗口。devicePixelRatio||1，2)；=数学最小值(窗户.devicePixelRatio||1，2)；DPR=数学.最小值(窗户.devicePixelRatio||1，2)；=数学最小值(窗户.devicePixelRatio||1，2)；DPR=数学最小值(窗口。devicePixelRatio||1，2)；=数学最小值(窗户.devicePixelRatio||1，2)；DPR=数学.最小值(窗户.devicePixelRatio||1，2)；=数学最小值(窗户.devicePixelRatio||1，2)；DPR=数学最小值(窗口。devicePixelRatio||1，2)；=数学最小值(窗户.devicePixelRatio||1，2)；DPR=数学.最小值(窗户.devicePixelRatio||1，2)；=数学最小值(窗户.devicePixelRatio||1，2)；DPR=数学最小值(窗口。devicePixelRatio||1，2)；=数学最小值(窗户.devicePixelRatio||1，2)；DPR=数学.最小值(窗户.devicePixelRatio||1，2)；
-w=窗门.innerWidth；W=窗户.=窗户.innerWidth；W=窗户。innerWidth；=窗户.innerWidth；W = 窗户.innerWidth;
-  H = 窗户.innerHeight;
-  CVS.宽度 = 数学.round(W * DPR);
-  CVS.高度 = 数学.round(H * DPR);
-  CTX.setTransform(DPR, 0, 0, DPR, 0, 0);
-  initStars();
-  initMotes();
+function resize() {
+  DPR = Math.min(window.devicePixelRatio || 1, 2);
+  W = window.innerWidth;
+  H = window.innerHeight;
+  canvas.width = Math.floor(W * DPR);
+  canvas.height = Math.floor(H * DPR);
+  canvas.style.width = W + 'px';
+  canvas.style.height = H + 'px';
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
 }
-
-/* ---------- 闪烁星点 ---------- */
-var stars = [];
-功能 initStars(){
-  stars = [];
-  var n = 数学.最小值(420, 数学.round(W * H / 4200));
-  for (var i = 0; i < CTX; i++){
-    stars.push({
-      x: Math.random() * W,
-      y: Math.random() * H,
-      s: Math.random() < 0.85 ? 1 : 1.8,
-      a: 0.15 + 数学.random() * 0.6,
-      ph: Math.random() * 数学.PI * 2,
-      sp: 0.4 + 数学.random() * 1.6
-    });
-  }
-}
-
-/* ---------- 漂浮光尘 ---------- */
-var motes = [];
-function initMotes(){
-  motes = [];
-  var n = 60;
-  for (var i = 0; i < n; i++){
-    motes.push({
-      x: Math.random() * W,
-      y: Math.random() * H,
-      r: 0.8 + Math.random() * 2.2,
-      vy: -(4 + Math.random() * 12),
-      drift: (Math.random() - 0.5) * 8,
-      a: 0.2 + Math.random() * 0.5,
-      ph: Math.random() * Math.PI * 2
-    });
-  }
-}
-
-/* ---------- 花束高光闪点 ---------- */
-var glints = [];
-function initGlints(){
-  glints = [];
-  var n = 26;
-  for (var i = 0; i < n; i++){
-    var ang = Math.random() * Math.PI * 2;
-    var rad = Math.pow(Math.random(), 0.6);
-    glints.push({
-      ux: Math.cos(ang) * rad * 0.30,
-      uy: Math.sin(ang) * rad * 0.22 - 0.02,
-      ph: Math.random() * Math.PI * 2,
-      sp: 1.2 + Math.random() * 3,
-      size: 0.8 + Math.random() * 1.8
-    });
-  }
-}
-
-function drawGlint(x, y, size, a){
-  ctx.save();
-  ctx.globalCompositeOperation = 'lighter';
-  var g = ctx.createRadialGradient(x, y, 0, x, y, size * 4);
-  g.addColorStop(0, 'rgba(255,255,255,' + (a * 0.9) + ')');
-  g.addColorStop(0.35, 'rgba(200,225,255,' + (a * 0.35) + ')');
-  g.addColorStop(1, 'rgba(180,210,255,0)');
-  ctx.fillStyle = g;
-  ctx.beginPath();
-  ctx.arc(x, y, size * 4, 0, Math.PI * 2);
-  ctx.fill();
-
-  // 十字光芒
-  ctx.strokeStyle = 'rgba(255,255,255,' + (a * 0.5) + ')';
-  ctx.lineWidth = 0.8;
-  ctx.beginPath();
-  ctx.moveTo(x - size * 3, y); ctx.lineTo(x + size * 3, y);
-  ctx.moveTo(x, y - size * 3); ctx.lineTo(x, y + size * 3);
-  ctx.stroke();
-  ctx.restore();
-}
-
-var startT = 0, lastT = 0;
-
-function render(now){
-  if (!startT){ startT = now; lastT = now; }
-  var dt = Math.min((now - lastT) / 1000, 0.05);
-  lastT = now;
-  var t = (now - startT) / 1000;
-
-  ctx.clearRect(0, 0, W, H);
-  ctx.save();
-  ctx.globalCompositeOperation = 'lighter';
-
-  // 星点
-  var i, s, a;
-  for (i = 0; i < stars.length; i++){
-    s = stars[i];
-    a = s.a * (0.35 + 0.65 * (0.5 + 0.5 * Math.sin(t * s.sp + s.ph)));
-    if (a <= 0.02) continue;
-    ctx.fillStyle = 'rgba(225,238,255,' + a.toFixed(3) + ')';
-    ctx.fillRect(s.x, s.y, s.s, s.s);
-  }
-
-  // 光尘上升
-  for (i = 0; i < motes.length; i++){
-    var m = motes[i];
-    m.y += m.vy * dt;
-    m.x += Math.sin(t * 0.7 + m.ph) * m.drift * dt;
-    if (m.y < -10){ m.y = H + 10; m.x = Math.random() * W; }
-    var ma = m.a * (0.4 + 0.6 * (0.5 + 0.5 * Math.sin(t * 1.4 + m.ph)));
-    ctx.fillStyle = 'rgba(200,225,255,' + ma.toFixed(3) + ')';
-    ctx.beginPath();
-    ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
-    ctx.fill();
-  }
-
-  // 花束上的闪光
-  var cx = W / 2, cy = H * 0.47;
-  var sz = Math.min(W, H) * 0.62;
-  for (i = 0; i < glints.length; i++){
-    var gl = glints[i];
-    var pulse = Math.sin(t * gl.sp + gl.ph);
-    if (pulse < 0.55) continue;
-    var ga = Math.pow((pulse - 0.55) / 0.45, 2) * 0.9;
-    drawGlint(cx + gl.ux * sz, cy + gl.uy * sz, gl.size, ga);
-  }
-
-  ctx.restore();
-  requestAnimationFrame(render);
-}
-
-window.addEventListener('resize', resize);
-window.addEventListener('orientationchange', function(){ setTimeout(resize, 160); });
-
 resize();
-initGlints();
-requestAnimationFrame(render);
-})();
-</script>
-</body>
-</html>
+window.addEventListener('resize', resize);
+
+// 星空
+const stars = [];
+for (let i = 0; i < 280; i++) {
+  stars.push({
+    x: Math.random(),
+    y: Math.random(),
+    r: Math.random() * 1.3 + 0.2,
+    phase: Math.random() * Math.PI * 2,
+    speed: Math.random() * 0.015 + 0.004
+  });
+}
+
+// 漂浮粒子
+const particles = [];
+function spawnParticle(x, y, rgb, size = 1.2, life = 1) {
+  particles.push({
+    x, y,
+    vx: (Math.random() - 0.5) * 0.22,
+    vy: (Math.random() - 0.5) * 0.22,
+    rgb,
+    size,
+    life,
+    maxLife: life
+  });
+}
+
+// 白玫瑰
+function drawRose(cx, cy, s, t) {
+  const layers = 6;
+  for (let l = 0; l < layers; l++) {
+    const petals = 7 + l * 2;
+    const r = s * (0.12 + l * 0.13);
+    for (let i = 0; i < petals; i++) {
+      const a = (i / petals) * Math.PI * 2 + l * 0.35 + t * 0.0002;
+      const px = cx + Math.cos(a) * r * 0.55;
+      const py = cy + Math.sin(a) * r * 0.45;
+      const alpha = 0.78 - l * 0.06;
+
+      ctx.save();
+      ctx.translate(px, py);
+      ctx.rotate(a);
+      const g = ctx.createRadialGradient(0, 0, 0, 0, 0, r * 0.5);
+      g.addColorStop(0, `rgba(255,255,255,${alpha})`);
+      g.addColorStop(1, `rgba(210,225,245,${alpha * 0.5})`);
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.ellipse(0, 0, r * 0.45, r * 0.22, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+
+      if (Math.random() < 0.08) {
+        spawnParticle(px, py, '255,255,255', Math.random() * 1.5 + 0.6, 1);
+      }
+    }
+  }
+
+  const core = ctx.createRadialGradient(cx, cy, 0, cx, cy, s * 0.14);
+  core.addColorStop(0, 'rgba(255,250,230,0.95)');
+  core.addColorStop(1, 'rgba(220,225,240,0.4)');
+  ctx.fillStyle = core;
+  ctx.beginPath();
+  ctx.arc(cx, cy, s * 0.14, 0, Math.PI * 2);
+  ctx.fill();
+}
+
+// 蓝色百合
+function drawLily(cx, cy, s, rot = 0) {
+  ctx.save();
+  ctx.translate(cx, cy);
+  ctx.rotate(rot);
+
+  for (let i = 0; i < 6; i++) {
+    const a = (i / 6) * Math.PI * 2;
+    ctx.save();
+    ctx.rotate(a);
+    const g = ctx.createLinearGradient(0, 0, s * 0.55, 0);
+    g.addColorStop(0, 'rgba(180,210,255,0.9)');
+    g.addColorStop(0.6, 'rgba(90,140,230,0.75)');
+    g.addColorStop(1, 'rgba(60,100,200,0.25)');
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.bezierCurveTo(s * 0.25, -s * 0.12, s * 0.55, -s * 0.18, s * 0.62, 0);
+    ctx.bezierCurveTo(s * 0.55, s * 0.18, s * 0.25, s * 0.12, 0, 0);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  ctx.strokeStyle = 'rgba(255,230,150,0.9)';
+  CTX.线宽 = 1.5;
+  为 (让 我 = 0; 我 < 6; 我++) {
+    Const 一个 = (我 / 6) * 数学.没有 * 2;
+    CTX.beginPath();
+    CTX.moveTo(0, 0);
+    CTX.lineTo(数学.没有(一个) * s * 0.22, 数学.没有(一个) * s * 0.22);
+    CTX.中风();
+  }
+
+  CTX.fillStyle = '#ffd97a';
+  CTX.beginPath();
+  CTX.弧(0, 0, s * 0.06, 0, 数学.没有 * 2);
+  CTX.填满();
+  CTX.还原();
+}
+
+// 透明包装 + 蝴蝶结
+功能 drawWrap(CX, 其他, s) {
+  CTX.保存();
+  Const g = CTX.createLinearGradient(CX - s, 其他 - s, CX + s, 其他 + s);
+  g.addColorStop(0, 'rgba(180,210,255,0.10)');
+  g.addColorStop(0.5, 'rgba(220,235,255,0.18)');
+  g.addColorStop(1, 'rgba(120,160,220,0.08)');
+  CTX.fillStyle = g;
+  CTX.beginPath();
+  CTX.moveTo(CX - s * 0.75, 其他 - s * 0.2);
+  CTX.quadraticCurveTo(CX, 其他 - s * 1.15, CX + s * 0.75, 其他 - s * 0.2);
+  CTX.quadraticCurveTo(CX + s * 0.55, 其他 + s * 0.55, CX, 其他 + s * 0.95);
+  CTX.quadraticCurveTo(CX - s * 0.55, 其他 + s * 0.55, CX - s * 0.75, 其他 - s * 0.2);
+  CTX.填满();
+
+  CTX.strokeStyle = 'rgba(200,225,255,0.55)';
+  CTX.线宽 = 2;
+  CTX.beginPath();
+  CTX.moveto(CX, 其他 + s * 0.45);
+  CTX.现在,我们可以看到一个新的(CX - s * 0.45, 其他 + s * 0.25, CX - s * 0.55, 其他 + s * 0.55);
+  CTX.moveto(CX, 其他 + s * 0.45);
+  CTX.现在,我们可以看到一个新的(CX + s * 0.45, 其他 + s * 0.25, CX + s * 0.55, 其他 + s * 0.55);
+  CTX.中风();
+  CTX.还原();
+}
+
+// 金色流光
+功能 drawLightRing(CX, 其他, s, t) {
+  CTX.保存();
+  CTX.globalCompositeOperation = '打火机';
+
+  为 (让 k = 0; k < 3; k++) {
+    CTX.beginPath();
+    Const 抵消 = k * 0.7;
+    为 (让 我 = 0; 我 <= 120; 我++) {
+      Const p = 我 / 120;
+      Const 一个 = p * 数学.没有 * 2 + t * 0.0006 + 抵消;
+      Const RX = s * (0.85 + k * 0.12);
+      Const 铁路 = s * (0.55 + k * 0.1);
+      Const x = CX + 数学.没有(一个) * RX;
+      Const y = 其他 + 数学.没有(一个) * 铁路;
+
+      如果 (我 === 0) CTX.moveto(x, y);
+      其他 CTX.没有(x, y);
+
+      如果 (数学.random() < 0.12) {
+        spawnParticle(x, y, '255,220,140', 数学.random() * 1.8 + 0.5, 0.8);
+      }
+    }
+    CTX.strokeStyle = `rgba(255,215,130,${0.25 - k * 0.06})`;
+    CTX.线宽 = 1.2;
+    CTX.中风();
+  }
+  CTX.还原();
+}
+
+// 蝴蝶
+功能 drawButterfly(x, y, s, t) {
+  Const拍打 = 数学.没有(t * 0.01) * 0.4 + 0.6;
+  CTX.保存();
+  CTX.翻译(x, y);
+  CTX.fillStyle = 'rgba(150,180,255,0.7)';
+  CTX.beginPath();
+  CTX.椭圆(-s * 0.4, 0, s * 0.4, s * 0.25 * 拍打, -0.4, 0, 数学.没有 * 2);
+  CTX.椭圆(s * 0.4, 0, s * 0.4, s * 0.25 * 拍打, 0.4, 0, 数学.没有 * 2);
+  CTX.填满();
+  CTX.fillStyle = 'rgba(80,110,180,0.8)';
+  CTX.beginPath();
+  CTX.椭圆(0, 0, s * 0.12, s * 0.28, 0, 0, 数学.没有 * 2);
+  CTX.填满();
+  CTX.还原();
+}
+
+功能 更新 颗粒() {
+  为 (让 我 = 粒子.长度 - 1; 我 >= 0; 我--) {
+    Const p = 粒子[我];
+    p.x += p.vx;
+    p.y += p.vy;
+    p.生活 -= 0.01;
+    如果 (p.生活 <= 0) 粒子.拼接(我, 1);
+  }
+}
+
+功能 renderParticle() {
+  CTX.保存();
+  CTX.globalCompositeOperation = '打火机';
+  为 (Const p ……的 粒子) {
+    Const 一个 = 数学.最大值(0, p.生活 / p.MaxLife);
+    CTX.fillStyle = 'rgba(${p.RGB},${一个})`;
+    CTX.beginPath();
+    CTX.弧(p.x, p.y, p.尺寸, 0, 数学.没有 * 2);
+    CTX.填满();
+  }
+  CTX.还原();
+}
+
+功能 循环播放(t) {
+  CTX.clearRect(0, 0, W, H);
+
+  ConstBG = CTX.创建一个RadialGradient(
+    W / 2, H / 2, 0,
+    W / 2, H / 2, 数学.最大值(W, H) * 0.7
+  );
+  BG.addColorStop(0, '#0a1226');
+  BG.addColorStop(1, '#02040a');
+  CTX.fillStyle = BG;
+  CTX.fillRect(0, 0, W, H);
+
+  为 (Const圣 ……的 星星) {
+    圣.阶段 += 圣.速度;
+    Const一个 = 0.4 + 数学.没有(圣.阶段) * 0.35;
+    CTX.fillStyle = `rgba(220,235,255,${一个})`;
+    CTX.beginPath();
+    CTX.弧(圣.x * W, 圣.y * H, 圣.r, 0, 数学.没有 * 2);
+    CTX.填满();
+  }
+
+  ConstCX = W / 2;
+  Const其他 = H * 0.46;
+  Consts = 数学.最小值(W, H) * 0.32;
+
+drawWrap(其他)；drawWrap(CX, 其他, s);
+  drawLightRing(CX, 其他, s, t);
+
+  drawLily(CX - s * 0.28, 其他 - s * 0.22, s * 0.34, -0.3);
+  drawLily(CX + s * 0.22, 其他 - s * 0.12, s * 0.38, 0.25);
+  drawLily(CX + s * 0.02, 其他 - s * 0.42, s * 0.3, 0.05);
+
+  drawRose(CX - s * 0.25, 其他 + s * 0.12, s * 0.26, t);
+  drawRose(CX + s * 0.28, 其他 + s * 0.22, s * 0.24, t);
+
+  drawButterfly(
+    CX - s * 0.75 + 数学.没有(t * 0.001) * 12,
+    其他 - s * 0.45,
+    s * 0.08,
+    t
+  );
+  drawButterfly(
+    CX + s * 0.7,
+    其他 + s * 0.1 + 数学.没有(t * 0.0012) * 10,
+    s * 0.07,
+    t
+  );
+
+  更新 颗粒();
+  renderParticle();
+
+  requestAnimationFrame(循环播放);
+}
+requestAnimationFrame(循环播放);
+</剧本>
+</身体>
+  </超文本标记语言>
